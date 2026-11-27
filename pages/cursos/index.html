@@ -7,31 +7,35 @@
   <title>Cursos e Formações — ACITE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  
-  <link rel="stylesheet" href="../../assets/css/languages.css">
-  <script src="../../assets/js/languages.js" defer></script>
+
   <link rel="stylesheet" href="cursos.css">
   <script src="cursos.js" defer></script>
-  <link rel="stylesheet" href="../../assets/css/page-protection.css">
-  <script src="../../assets/js/page-protection.js" defer></script>
-  <link rel="stylesheet" href="../../assets/css/back-to-top.css">
-  <script src="../../assets/js/back-to-top.js" defer></script>
 </head>
 <body>
+
+  <!-- BARRA DE UTILIDADES -->
   <div class="utility-bar">
     <span class="utility-question">Tem alguma questão?</span>
-    <a href="tel:+24492336822"><i class="fa-solid fa-phone" aria-hidden="true"></i>+244 923 368 22 / 923 368 55</a>
-    <a href="mailto:s.academia@acite.ao"><i class="fa-regular fa-envelope" aria-hidden="true"></i>s.academia@acite.ao</a>
-    <a href="../candidatura/index.html"><i class="fa-regular fa-user" aria-hidden="true"></i>Candidaturas</a>
+    <a href="tel:+24492336822">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>+244 923 368 22 / 923 368 55
+    </a>
+    <a href="mailto:s.academia@acite.ao">
+      <i class="fa-regular fa-envelope" aria-hidden="true"></i>s.academia@acite.ao
+    </a>
+    <a href="../candidatura/index.html">
+      <i class="fa-regular fa-user" aria-hidden="true"></i>Candidaturas
+    </a>
   </div>
 
+  <!-- CABEÇALHO -->
   <header class="site-header">
     <a class="brand" href="../../index.html" aria-label="ACITE — página inicial">
       <img src="../../assets/logo/logo.png" alt="Logótipo da ACITE">
     </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">
+    <button class="menu-toggle" type="button"
+      aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
     <nav class="main-nav" id="main-navigation" aria-label="Menu principal">
@@ -44,10 +48,14 @@
       <a href="#inscricoes">Eventos</a>
       <a href="../contactos/index.html">Contactos</a>
     </nav>
-    <a class="header-action" href="../candidatura/index.html"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>Inscrições</a>
+    <a class="header-action" href="../candidatura/index.html">
+      <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>Inscrições
+    </a>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <p class="eyebrow">Academia de Ciências Sociais e Tecnologias</p>
@@ -56,76 +64,104 @@
       </div>
     </section>
 
+    <!-- CARDS DE FORMAÇÃO -->
     <section class="programs" id="oferta" aria-labelledby="programs-title">
       <div class="section-heading">
         <h2 id="programs-title">Formações na ACITE</h2>
-        <p>Explore os cursos disponíveis e encontre a formação certa para si.</p>
+        <p>Clique num programa para explorar os cursos disponíveis.</p>
       </div>
-      <div class="course-grid">
-        <article class="course-card" id="doutoramentos">
-          <span class="card-icon"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></span>
+
+      <div class="course-grid" role="list">
+
+        <article class="course-card" id="doutoramentos" role="listitem"
+          tabindex="0" data-book="doutoramento"
+          aria-label="Doutoramento — clique para ver os programas disponíveis">
+          <span class="card-icon">
+            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+          </span>
           <h3>Doutoramento</h3>
           <p>Escolha entre Direito e Segurança ou Estudos Estratégicos e de Segurança.</p>
-          <div class="course-actions">
-            <a class="card-link card-link--secondary" href="../detalhes-formacoes/index.html#doutoramentos">Ver detalhes da formação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link" href="../candidatura/index.html?curso=doutoramentos">Candidatar-se <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
+          <span class="card-open-hint" aria-hidden="true">
+            Explorar programas <i class="fa-solid fa-book-open"></i>
+          </span>
         </article>
-        <article class="course-card" id="mestrados">
-          <span class="card-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+
+        <article class="course-card" id="mestrados" role="listitem"
+          tabindex="0" data-book="mestrado"
+          aria-label="Mestrado — clique para ver os programas disponíveis">
+          <span class="card-icon">
+            <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+          </span>
           <h3>Mestrado</h3>
           <p>Explore os programas de mestrado e continue a desenvolver os seus conhecimentos.</p>
-          <div class="course-actions">
-            <a class="card-link card-link--secondary" href="../detalhes-formacoes/index.html#mestrados">Ver detalhes da formação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link" href="../candidatura/index.html?curso=mestrados">Candidatar-se <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
+          <span class="card-open-hint" aria-hidden="true">
+            Explorar programas <i class="fa-solid fa-book-open"></i>
+          </span>
         </article>
-        <article class="course-card" id="especializacoes">
-          <span class="card-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+
+        <article class="course-card" id="especializacoes" role="listitem"
+          tabindex="0" data-book="especializacao"
+          aria-label="Especialização — clique para ver os programas disponíveis">
+          <span class="card-icon">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </span>
           <h3>Especialização</h3>
           <p>Descubra formações especializadas para aprofundar competências e conhecimentos.</p>
-          <div class="course-actions">
-            <a class="card-link card-link--secondary" href="../detalhes-formacoes/index.html#especializacoes">Ver detalhes da formação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link" href="../candidatura/index.html?curso=especializacoes">Candidatar-se <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
+          <span class="card-open-hint" aria-hidden="true">
+            Explorar programas <i class="fa-solid fa-book-open"></i>
+          </span>
         </article>
-        <article class="course-card" id="linguas">
-          <span class="card-icon"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+
+        <article class="course-card" id="linguas" role="listitem"
+          tabindex="0" data-book="linguas"
+          aria-label="Línguas — clique para ver os programas disponíveis">
+          <span class="card-icon">
+            <i class="fa-solid fa-language" aria-hidden="true"></i>
+          </span>
           <h3>Línguas</h3>
           <p>Consulte as opções de formação em línguas disponíveis na ACITE.</p>
-          <div class="course-actions">
-            <a class="card-link card-link--secondary" href="../detalhes-formacoes/index.html#linguas">Ver detalhes da formação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link" href="../candidatura/index.html?curso=linguas">Candidatar-se <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
+          <span class="card-open-hint" aria-hidden="true">
+            Explorar programas <i class="fa-solid fa-book-open"></i>
+          </span>
         </article>
+
       </div>
     </section>
 
+    <!-- BANDA DE INFORMAÇÃO -->
     <section class="info-band" id="inscricoes" aria-label="Informações para candidatos e estudantes">
       <div class="info-grid">
         <article class="info-card">
           <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
           <h3>Quer candidatar-se?</h3>
           <p>Fale com a Secretaria Académica para conhecer os requisitos, prazos e próximos passos.</p>
-          <a href="../candidatura/index.html">Iniciar candidatura <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="../candidatura/index.html">
+            Iniciar candidatura <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </article>
         <article class="info-card">
           <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
           <h3>Precisa de orientação?</h3>
           <p>A nossa equipa pode ajudar a esclarecer dúvidas sobre as formações.</p>
-          <a href="mailto:s.academia@acite.ao?subject=Orienta%C3%A7%C3%A3o%20sobre%20cursos">Pedir orientação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="mailto:s.academia@acite.ao?subject=Orienta%C3%A7%C3%A3o%20sobre%20cursos">
+            Pedir orientação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </article>
       </div>
     </section>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer>
     <div class="footer-grid">
       <section class="footer-col">
         <h2>ACITE</h2>
         <p>Academia de Ciências Sociais e Tecnologias</p>
         <p>Instituição Pública de Ensino Superior<br>Belas, Luanda — Angola</p>
-        <a href="../contactos/index.html">Todos os contactos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="../contactos/index.html">
+          Todos os contactos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
       </section>
       <section class="footer-col">
         <h2>Formações</h2>
@@ -159,6 +195,66 @@
     </div>
   </footer>
 
-  
+  <!-- MODAL — LIVRO INTERATIVO -->
+  <!-- Abre quando se clica num card de formação -->
+  <div class="book-backdrop" id="bookBackdrop"
+    role="dialog" aria-modal="true" aria-labelledby="bookTitleLabel">
+
+    <button class="book-close-btn" id="bookCloseBtn" aria-label="Fechar">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <div class="book-wrapper">
+      <div class="book" id="book">
+
+        <!-- Lombada -->
+        <div class="book-spine" aria-hidden="true">
+          <span class="spine-label">ACITE</span>
+        </div>
+
+        <!-- Páginas -->
+        <div class="book-pages">
+
+          <!-- Página esquerda: capa do capítulo -->
+          <div class="book-page book-page--left">
+            <div class="page-left-ornament"  aria-hidden="true"></div>
+            <div class="page-left-ornament2" aria-hidden="true"></div>
+
+            <p  class="book-category"  id="bookCategory">Programas de Formação</p>
+            <h2 class="book-heading"   id="bookTitleLabel">—</h2>
+            <div class="book-rule"></div>
+            <p  class="book-desc"      id="bookDesc">—</p>
+
+            <span class="book-bg-icon" id="bookBgIcon" aria-hidden="true"></span>
+
+            <span class="book-badge">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              ACITE — Luanda, Angola
+            </span>
+          </div>
+
+          <!-- Página direita: lista de programas -->
+          <div class="book-page book-page--right">
+            <div class="page-meta-row">
+              <span class="page-num"     id="bookPageNum">p. 1</span>
+              <span class="page-chapter" id="bookChapter">Catálogo</span>
+            </div>
+
+            <h3 class="programs-heading">Programas disponíveis</h3>
+
+            <ul class="programs-list" id="programsList" aria-label="Lista de programas disponíveis">
+              <!-- preenchido pelo JavaScript -->
+            </ul>
+
+            <a class="book-cta" id="bookCta" href="#">
+              Candidatar-se <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+        </div><!-- /book-pages -->
+      </div><!-- /book -->
+    </div><!-- /book-wrapper -->
+  </div><!-- /book-backdrop -->
+
 </body>
 </html>

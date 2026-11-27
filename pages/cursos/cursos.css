@@ -1,276 +1,841 @@
+/* ============================================================
+   ACITE — Cursos e Formações
+   cursos.css
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. VARIÁVEIS GLOBAIS
+   ------------------------------------------------------------ */
 :root {
-      --navy: #102b45;
-      --navy-dark: #0d1832;
-      --blue: #24658a;
-      --red: #c8102e;
-      --text: #263746;
-      --muted: #61717e;
-      --line: #dce3e8;
-      --pale: #f4f7f9;
-      --white: #fff;
-    }
-    * { box-sizing: border-box; }
-    i { display: inline-block; line-height: 1; vertical-align: -0.1em; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--white);
-      font-family: 'Noto Sans', sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .utility-bar {
-      display: flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 1.6rem;
-      padding: 0.45rem max(2rem, calc((100% - 1200px) / 2));
-      background: var(--navy-dark);
-      color: #fff;
-      font-size: 0.78rem;
-    }
-    .utility-bar a { color: inherit; text-decoration: none; }
-    .utility-bar a:hover { color: #b9def1; }
-    .utility-bar i { margin-right: 0.4rem; color: #9ed0e8; }
-    .site-header {
-      display: flex;
-      min-height: 98px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 0.5rem max(2rem, calc((100% - 1200px) / 2));
-      border-bottom: 1px solid var(--line);
-      background: #fff;
-    }
-    .brand { display: flex; width: 104px; flex-shrink: 0; justify-content: center; }
-    .brand img { display: block; width: 82px; height: 82px; object-fit: contain; }
-    .main-nav {
-      display: flex;
-      flex: 1;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem 1.25rem;
-    }
-    .main-nav a {
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
-    }
-    .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--red); }
-    .menu-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: #fff;
-      color: var(--navy);
-      cursor: pointer;
-      font-size: 1.2rem;
-    }
-    .header-action {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.55rem 0.9rem;
-      border-radius: 3px;
-      background: var(--red);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .header-action:hover { background: #a90d27; }
-    .hero {
-      position: relative;
-      display: flex;
-      min-height: 300px;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem 1.5rem;
-      background:
-        linear-gradient(90deg, rgba(10, 26, 43, 0.7), rgba(10, 26, 43, 0.34)),
-        url('../../assets/img/banner-acite.png') center 48% / cover;
-      color: #fff;
-      text-align: center;
-    }
-    .hero-copy { max-width: 800px; }
-    .eyebrow {
-      margin: 0 0 0.5rem;
-      color: #d4e8f2;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-    .hero h1 {
-      margin: 0;
-      font-family: 'Noto Serif', serif;
-      font-size: clamp(2rem, 4vw, 3.15rem);
-      line-height: 1.2;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
-    }
-    .hero-copy > p:last-child { margin: 0.8rem 0 0; color: #f2f7fa; }
-    .programs {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 4.5rem;
-      scroll-margin-top: 1rem;
-    }
-    .section-heading { margin-bottom: 1.6rem; text-align: center; }
-    .section-heading h2 {
-      margin: 0 0 0.45rem;
-      color: var(--navy);
-      font-family: 'Noto Serif', serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-    }
-    .section-heading p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
-    .course-card {
-      position: relative;
-      display: flex;
-      min-height: 310px;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(16, 43, 69, 0.07);
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-      scroll-margin-top: 1rem;
-    }
-    .course-card:hover {
-      transform: translateY(-5px);
-      border-color: #9ab9ca;
-      box-shadow: 0 14px 30px rgba(16, 43, 69, 0.13);
-    }
-    .card-icon {
-      display: grid;
-      width: 54px;
-      height: 54px;
-      place-items: center;
-      margin-bottom: 1.1rem;
-      border-radius: 14px;
-      background: #eaf3f7;
-      color: var(--blue);
-      font-size: 1.4rem;
-    }
-    .course-card h3 { margin: 0 0 0.55rem; color: var(--navy); font-size: 1.2rem; }
-    .course-card p { margin: 0 0 1.2rem; color: var(--muted); font-size: 0.9rem; }
-    .card-link {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      width: 100%;
-      padding: 0.55rem 0.85rem;
-      border-radius: 4px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-    .card-link:hover { background: var(--red); }
-    .course-actions { display: grid; width: 100%; gap: 0.65rem; margin-top: auto; }
-    .card-link--secondary { border: 1px solid var(--navy); background: #fff; color: var(--navy); }
-    .card-link--secondary:hover { background: var(--pale); color: var(--navy); }
-    .info-band { background: var(--pale); }
-    .info-grid {
-      display: grid;
-      max-width: 1120px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2rem;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-    .info-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-    .info-card i { margin-bottom: 0.8rem; color: var(--blue); font-size: 1.5rem; }
-    .info-card h3 { margin: 0 0 0.4rem; color: var(--navy); font-size: 1.1rem; }
-    .info-card p { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.9rem; }
-    .info-card a { color: var(--red); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
-    .info-card a:hover { text-decoration: underline; }
-    footer { border-top: 1px solid var(--line); background: #fff; }
-    .footer-grid {
-      display: grid;
-      max-width: 1120px;
-      grid-template-columns: 1.35fr 1fr 1fr 1fr;
-      gap: 2rem;
-      margin: 0 auto;
-      padding: 2.6rem 1.5rem;
-    }
-    .footer-col h2 {
-      margin: 0 0 0.85rem;
-      padding-top: 0.6rem;
-      border-top: 3px solid var(--blue);
-      color: var(--navy);
-      font-family: 'Noto Sans', sans-serif;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-    .footer-col p, .footer-col li, .footer-col a { color: var(--muted); font-size: 0.82rem; }
-    .footer-col p { margin: 0 0 0.6rem; }
-    .footer-col ul { margin: 0; padding: 0; list-style: none; }
-    .footer-col li { margin-bottom: 0.4rem; }
-    .footer-col a { text-decoration: none; }
-    .footer-col a:hover { color: var(--red); }
-    .footer-bottom {
-      display: flex;
-      max-width: 1120px;
-      justify-content: space-between;
-      gap: 1rem;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-    @media (max-width: 900px) {
-      .site-header { flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem; padding: 0.7rem 1rem; }
-      .brand { width: 78px; }
-      .brand img { width: 70px; height: 70px; }
-      .main-nav { order: 3; flex-basis: 100%; gap: 0.45rem 1rem; }
-      .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .utility-bar { justify-content: center; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.6rem 1rem; }
-      .utility-bar .utility-question { display: none; }
-      .site-header { position: relative; justify-content: space-between; gap: 0.5rem; }
-      .menu-toggle { display: inline-flex; order: 2; }
-      .main-nav {
-        display: none;
-        order: 4;
-        flex: 0 0 100%;
-        align-items: stretch;
-        flex-direction: column;
-        gap: 0;
-        padding: 0.4rem 0;
-        border-top: 1px solid var(--line);
-      }
-      .site-header.menu-open .main-nav { display: flex; }
-      .main-nav a { padding: 0.65rem 0.25rem; border-bottom: 1px solid var(--line); font-size: 0.8rem; }
-      .header-action { min-height: 38px; padding: 0.45rem 0.65rem; font-size: 0.72rem; }
-      .hero { min-height: 280px; padding: 2.8rem 1.2rem; }
-      .hero-copy > p:last-child { font-size: 0.9rem; }
-      .programs { padding: 2.5rem 1rem 3rem; }
-      .course-grid, .info-grid { grid-template-columns: 1fr; }
-      .course-card { min-height: 280px; }
-      .info-grid { gap: 1.5rem; padding: 2rem 1.2rem; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; padding: 2rem 1.2rem; }
-      .footer-bottom { flex-direction: column; padding: 1rem 1.2rem; }
-    }
+  --navy:      #102b45;
+  --navy-dark: #0d1832;
+  --blue:      #24658a;
+  --red:       #c8102e;
+  --text:      #263746;
+  --muted:     #61717e;
+  --line:      #dce3e8;
+  --pale:      #f4f7f9;
+  --white:     #fff;
+  --gold:      #b8860b;
+
+  /* Livro */
+  --paper:      #faf7f2;
+  --paper-dark: #f0ebe1;
+  --spine-bg:   #1a3a56;
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET BÁSICO
+   ------------------------------------------------------------ */
+*  { box-sizing: border-box; }
+i  { display: inline-block; line-height: 1; vertical-align: -0.1em; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--white);
+  font-family: 'Noto Sans', sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+
+/* ------------------------------------------------------------
+   3. BARRA DE UTILIDADES
+   ------------------------------------------------------------ */
+.utility-bar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.6rem;
+  padding: 0.45rem max(2rem, calc((100% - 1200px) / 2));
+  background: var(--navy-dark);
+  color: #fff;
+  font-size: 0.78rem;
+}
+
+.utility-bar a            { color: inherit; text-decoration: none; }
+.utility-bar a:hover      { color: #b9def1; }
+.utility-bar i            { margin-right: 0.4rem; color: #9ed0e8; }
+
+
+/* ------------------------------------------------------------
+   4. CABEÇALHO
+   ------------------------------------------------------------ */
+.site-header {
+  display: flex;
+  min-height: 98px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.5rem max(2rem, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.brand            { display: flex; width: 104px; flex-shrink: 0; justify-content: center; }
+.brand img        { display: block; width: 82px; height: 82px; object-fit: contain; }
+
+.main-nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 1.25rem;
+}
+
+.main-nav a {
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] { color: var(--red); }
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.header-action {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-action:hover { background: #a90d27; }
+
+
+/* ------------------------------------------------------------
+   5. HERO
+   ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 300px;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background:
+    linear-gradient(90deg, rgba(10,26,43,.7), rgba(10,26,43,.34)),
+    url('../../assets/img/banner-acite.png') center 48% / cover;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-copy      { max-width: 800px; }
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #d4e8f2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0,0,0,.32);
+}
+
+.hero-copy > p:last-child { margin: 0.8rem 0 0; color: #f2f7fa; }
+
+
+/* ------------------------------------------------------------
+   6. SECÇÃO DE PROGRAMAS (CARDS)
+   ------------------------------------------------------------ */
+.programs {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 4.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.section-heading            { margin-bottom: 1.6rem; text-align: center; }
+.section-heading h2 {
+  margin: 0 0 0.45rem;
+  color: var(--navy);
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.section-heading p          { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+/* Card */
+.course-card {
+  position: relative;
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(16,43,69,.07);
+  cursor: pointer;
+  scroll-margin-top: 1rem;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.course-card:hover,
+.course-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: #9ab9ca;
+  box-shadow: 0 14px 30px rgba(16,43,69,.13);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.card-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  margin-bottom: 1.1rem;
+  border-radius: 14px;
+  background: #eaf3f7;
+  color: var(--blue);
+  font-size: 1.4rem;
+}
+
+.course-card h3 { margin: 0 0 0.55rem; color: var(--navy); font-size: 1.2rem; }
+.course-card p  { margin: 0 0 1.2rem;  color: var(--muted); font-size: 0.9rem; }
+
+/* Indicação "Explorar programas" no fundo do card */
+.card-open-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding: 0.52rem 0.9rem;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  pointer-events: none;        /* o clique fica no article */
+  transition: background .2s;
+}
+
+.course-card:hover .card-open-hint { background: var(--red); }
+
+
+/* ------------------------------------------------------------
+   7. BANDA DE INFORMAÇÃO
+   ------------------------------------------------------------ */
+.info-band { background: var(--pale); }
+
+.info-grid {
+  display: grid;
+  max-width: 1120px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.info-card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.info-card i  { margin-bottom: 0.8rem; color: var(--blue); font-size: 1.5rem; }
+.info-card h3 { margin: 0 0 0.4rem; color: var(--navy); font-size: 1.1rem; }
+.info-card p  { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.9rem; }
+.info-card a  { color: var(--red); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.info-card a:hover { text-decoration: underline; }
+
+
+/* ------------------------------------------------------------
+   8. RODAPÉ
+   ------------------------------------------------------------ */
+footer { border-top: 1px solid var(--line); background: #fff; }
+
+.footer-grid {
+  display: grid;
+  max-width: 1120px;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 2.6rem 1.5rem;
+}
+
+.footer-col h2 {
+  margin: 0 0 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--blue);
+  color: var(--navy);
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.footer-col p,
+.footer-col li,
+.footer-col a   { color: var(--muted); font-size: 0.82rem; }
+.footer-col p   { margin: 0 0 0.6rem; }
+.footer-col ul  { margin: 0; padding: 0; list-style: none; }
+.footer-col li  { margin-bottom: 0.4rem; }
+.footer-col a   { text-decoration: none; }
+.footer-col a:hover { color: var(--red); }
+
+.footer-bottom {
+  display: flex;
+  max-width: 1120px;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+
+/* ============================================================
+   9. MODAL — LIVRO INTERATIVO
+   ============================================================ */
+
+/* Fundo escurecido */
+.book-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 40, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 400;
+
+  /* Estado fechado */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.book-backdrop.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Botão fechar */
+.book-close-btn {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.4rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, background .2s;
+}
+
+.book-backdrop.is-open .book-close-btn {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.book-close-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Perspectiva para o efeito 3-D */
+.book-wrapper {
+  perspective: 1800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Livro */
+.book {
+  display: flex;
+  width: 100%;
+  max-width: 860px;
+  min-height: 500px;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+/* Animação de abertura */
+@keyframes bookOpen {
+  from { transform: rotateY(10deg); opacity: 0; }
+  to   { transform: rotateY(0deg);  opacity: 1; }
+}
+
+.book-backdrop.is-open .book {
+  animation: bookOpen .45s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+/* ——— Lombada ——— */
+.book-spine {
+  width: 30px;
+  flex-shrink: 0;
+  background: linear-gradient(to right, #0a1e30, var(--spine-bg) 60%, #1e4870);
+  border-radius: 4px 0 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Linhas decorativas da lombada */
+.book-spine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent, transparent 18px,
+    rgba(255, 255, 255, .04) 18px, rgba(255, 255, 255, .04) 19px
+  );
+}
+
+.spine-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* ——— Páginas (container) ——— */
+.book-pages {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  border-radius: 0 12px 12px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sombra central da dobra */
+.book-pages::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, .13) 0%,
+    rgba(0, 0, 0, .02) 45%,
+    rgba(0, 0, 0, .02) 55%,
+    rgba(0, 0, 0, .13) 100%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ——— Página esquerda (capa do capítulo) ——— */
+.book-page--left {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: #fff;
+  padding: 2.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+/* Gradiente radial decorativo */
+.book-page--left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 70%, rgba(36, 101, 138, .5) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Círculos decorativos */
+.page-left-ornament {
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 40px solid rgba(255, 255, 255, .04);
+  pointer-events: none;
+}
+
+.page-left-ornament2 {
+  position: absolute;
+  bottom: -20px; left: 10px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 25px solid rgba(255, 255, 255, .03);
+  pointer-events: none;
+}
+
+.book-category {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+  margin: 0 0 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.book-heading {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+  color: #fff;
+  margin: 0 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Separador vermelho */
+.book-rule {
+  width: 48px;
+  height: 3px;
+  background: var(--red);
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+}
+
+.book-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, .75);
+  line-height: 1.65;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin: 0;
+}
+
+/* Ícone grande decorativo em fundo */
+.book-bg-icon {
+  position: absolute;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  font-size: 3.5rem;
+  opacity: .1;
+  line-height: 1;
+}
+
+/* Crachá de localização */
+.book-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .6);
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+/* ——— Página direita (lista de programas) ——— */
+.book-page--right {
+  background: var(--paper);
+  padding: 2rem 1.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  max-height: 540px;
+}
+
+/* Linha colorida no topo */
+.book-page--right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--red), var(--blue));
+}
+
+/* Número de página e capítulo */
+.page-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.page-num {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.page-chapter {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.programs-heading {
+  font-family: 'Noto Serif', serif;
+  font-size: 1rem;
+  color: var(--navy);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Lista de programas */
+.programs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.programs-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+  background: rgba(36, 101, 138, .06);
+  transition: background .18s;
+}
+
+.programs-list li:hover { background: rgba(36, 101, 138, .12); }
+
+.prog-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.prog-detail {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Badges de estado */
+.prog-badge {
+  display: inline-flex;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-top: 0.1rem;
+}
+
+.prog-badge--red  { background: var(--red); }
+.prog-badge--blue { background: var(--blue); }
+.prog-badge--gold { background: var(--gold); }
+
+/* Botão CTA */
+.book-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  width: fit-content;
+  transition: background .2s;
+}
+
+.book-cta:hover { background: #a90d27; }
+
+
+/* ============================================================
+   10. RESPONSIVO
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .brand     { width: 78px; }
+  .brand img { width: 70px; height: 70px; }
+
+  .main-nav {
+    order: 3;
+    flex-basis: 100%;
+    gap: 0.45rem 1rem;
+  }
+
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Livro: uma coluna */
+  .book-pages {
+    grid-template-columns: 1fr;
+  }
+  .book-pages::after { display: none; }
+
+  .book-page--left {
+    min-height: auto;
+    padding: 1.8rem 1.5rem 1.5rem;
+    border-radius: 0;
+  }
+
+  .book-spine { width: 20px; }
+  .book       { max-width: 480px; }
+
+  .book-page--right { max-height: 320px; }
+}
+
+/* Móvel */
+@media (max-width: 640px) {
+  .utility-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .utility-bar .utility-question { display: none; }
+
+  .site-header {
+    position: relative;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .menu-toggle { display: inline-flex; order: 2; }
+
+  .main-nav {
+    display: none;
+    order: 4;
+    flex: 0 0 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.4rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-header.menu-open .main-nav { display: flex; }
+
+  .main-nav a {
+    padding: 0.65rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+
+  .header-action { min-height: 38px; padding: 0.45rem 0.65rem; font-size: 0.72rem; }
+
+  .hero         { min-height: 280px; padding: 2.8rem 1.2rem; }
+  .hero-copy > p:last-child { font-size: 0.9rem; }
+
+  .programs     { padding: 2.5rem 1rem 3rem; }
+
+  .course-grid,
+  .info-grid    { grid-template-columns: 1fr; }
+
+  .course-card  { min-height: 280px; }
+  .info-grid    { gap: 1.5rem; padding: 2rem 1.2rem; }
+
+  .footer-grid  { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; padding: 2rem 1.2rem; }
+  .footer-bottom { flex-direction: column; padding: 1rem 1.2rem; }
+
+  /* Livro em modo móvel */
+  .book-wrapper { perspective: none; }
+
+  .book {
+    flex-direction: column;
+    border-radius: 8px;
+  }
+
+  .book-spine {
+    width: 100%;
+    height: 18px;
+    border-radius: 8px 8px 0 0;
+    flex-direction: row;
+  }
+
+  .spine-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    letter-spacing: 0.3em;
+  }
+
+  .book-page--right { max-height: 55vh; }
+}
