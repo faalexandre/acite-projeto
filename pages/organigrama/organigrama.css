@@ -303,3 +303,5 @@
       .org-card { padding: 1.15rem; }
       .faculty-photo-area { min-height: 112px; }
     }
+
+.masters-faculty-note{margin:1rem 0;color:var(--muted);font-size:.85rem;line-height:1.6}

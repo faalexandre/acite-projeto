@@ -1,4 +1,5 @@
 const faculty = {
+      'faculty-photo-1': 'Prof. Doutor Raúl Araújo',
       'faculty-photo-2': 'Prof.ª Doutora Luzia Sebastião',
       'faculty-photo-3': 'Prof. Doutor Carlos Feijó',
       'faculty-photo-4': 'Prof. Doutor Boaventura de Sousa Santos',
@@ -13,16 +14,48 @@ const faculty = {
       'faculty-photo-13': 'Prof.ª Doutora Teresa Almeida e Silva',
       'faculty-photo-14': 'Prof. Doutor Pedro Dozi',
       'faculty-photo-15': 'Prof. Doutor Samuel Victorino',
-      'faculty-photo-16': 'Prof. Doutor Miguel Bembe'
+      'faculty-photo-16': 'Prof. Doutor Miguel Bembe',
+      'master-faculty-photo-1': 'Doutor Pedro Bengue',
+      'master-faculty-photo-2': 'André Menezes',
+      'master-faculty-photo-3': 'Maria de Fátima Ribeiro',
+      'master-faculty-photo-4': 'Lopes Baptista',
+      'master-faculty-photo-5': 'Bartolomeu Fialho'
     };
     const photoId = new URLSearchParams(window.location.search).get('id');
     const facultyName = faculty[photoId];
+    const authorAnchors = {
+      'faculty-photo-1': 'obra-faculty-photo-1',
+      'faculty-photo-2': 'obra-5',
+      'faculty-photo-3': 'obra-6',
+      'faculty-photo-4': 'obra-7',
+      'faculty-photo-5': 'obra-faculty-photo-5',
+      'faculty-photo-6': 'obra-faculty-photo-6',
+      'faculty-photo-7': 'obra-faculty-photo-7',
+      'faculty-photo-8': 'obra-faculty-photo-8',
+      'faculty-photo-9': 'obra-faculty-photo-9',
+      'faculty-photo-10': 'obra-faculty-photo-10',
+      'faculty-photo-11': 'obra-faculty-photo-11',
+      'faculty-photo-12': 'obra-faculty-photo-12',
+      'faculty-photo-13': 'obra-faculty-photo-13',
+      'faculty-photo-14': 'obra-faculty-photo-14',
+      'faculty-photo-15': 'obra-faculty-photo-15',
+      'faculty-photo-16': 'obra-faculty-photo-16',
+      'master-faculty-photo-1': 'obra-master-faculty-photo-1',
+      'master-faculty-photo-2': 'obra-master-faculty-photo-2',
+      'master-faculty-photo-3': 'obra-master-faculty-photo-3',
+      'master-faculty-photo-4': 'obra-master-faculty-photo-4',
+      'master-faculty-photo-5': 'obra-master-faculty-photo-5'
+    };
     if (!facultyName) {
       window.location.replace('../organigrama/index.html');
     } else {
       document.title = `${facultyName} — ACITE`;
       document.querySelector('#profile-name').textContent = facultyName;
       document.querySelector('#breadcrumb-name').textContent = facultyName;
+      document.querySelector('.works-section .works-upload')?.setAttribute(
+        'href',
+        `../autor-publicacao/index.html#${authorAnchors[photoId]}`
+      );
       document.querySelector('#profile-photo').setAttribute('aria-label', `Modificar fotografia de ${facultyName}`);
       const requestSubject = `Pedido de orientação de trabalho - ${facultyName}`;
       const requestBody = `Exmos. Senhores,%0D%0A%0D%0AGostaria de solicitar orientação para o meu trabalho.%0D%0A%0D%0ATema/título provisório:%0D%0ACurso:%0D%0AInstituição:%0D%0A%0D%0ANome:%0D%0AContacto:%0D%0A%0D%0ACom os melhores cumprimentos,`;
@@ -193,6 +226,43 @@ const faculty = {
         publicationNote: 'A bibliografia acima é selectiva. Não foi possível confirmar, nas fontes consultadas, uma lista completa de livros de autoria individual do Professor Doutor André Luís de Matos Gonçalves.'
       };
 
+      const genericRoles = {
+        'faculty-photo-6': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-7': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-8': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-9': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-10': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-11': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-12': 'Professora Doutora · Docente da ACITE',
+        'faculty-photo-13': 'Professora Doutora · Docente da ACITE',
+        'faculty-photo-14': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-15': 'Professor Doutor · Docente da ACITE',
+        'faculty-photo-16': 'Professor Doutor · Docente da ACITE',
+        'master-faculty-photo-1': 'Magnífico Reitor da ACITE',
+        'master-faculty-photo-2': 'Vice-Reitor para a Área Académica',
+        'master-faculty-photo-3': 'Secretária-Geral da ACITE',
+        'master-faculty-photo-4': 'Vice-Reitor para a Área de Investigação Científica',
+        'master-faculty-photo-5': 'Vice-Reitor para Cooperação e Extensão'
+      };
+
+      function renderGenericProfile() {
+        document.querySelector('#profile-role').textContent = genericRoles[photoId] || 'Docente da ACITE';
+        document.querySelector('#profile-note').hidden = true;
+        document.querySelector('#profile-biography').textContent =
+          `${facultyName} integra a comunidade académica ou institucional da ACITE. Os dados curriculares detalhados serão apresentados à medida que forem oficialmente disponibilizados pela Academia.`;
+
+        const unavailable = 'Informação curricular ainda não disponibilizada pela ACITE.';
+        ['profile-education', 'profile-career', 'profile-research', 'profile-contribution'].forEach((containerId) => {
+          const container = document.querySelector(`#${containerId}`);
+          container.replaceChildren();
+          container.textContent = unavailable;
+        });
+
+        document.querySelector('#profile-publications').replaceChildren();
+        document.querySelector('#profile-publications').textContent =
+          'A lista de obras e publicações será atualizada quando a produção académica estiver disponível.';
+      }
+
       function renderProfile(profile) {
         document.querySelector('#profile-role').textContent = profile.role;
         document.querySelector('#profile-note').hidden = true;
@@ -237,6 +307,7 @@ const faculty = {
       if (photoId === 'faculty-photo-3') renderProfile(carlosProfile);
       if (photoId === 'faculty-photo-4') renderProfile(boaventuraProfile);
       if (photoId === 'faculty-photo-5') renderProfile(andreProfile);
+      if (genericRoles[photoId]) renderGenericProfile();
 
 
       const menuToggle = document.querySelector('.menu-toggle');

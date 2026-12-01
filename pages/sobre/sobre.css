@@ -321,3 +321,86 @@ img, svg { max-width: 100%; }
   }
   .pillar-stop article :is(h3, h4, p, .pillar-category) { transition: opacity .35s ease; }
 }
+
+/* Timeline vertical uniforme em tablets e telemóveis.
+   Remove o SVG quando a largura deixa de comportar a proporção original,
+   evitando distorção da curva e corte dos cartões. */
+@media (max-width: 760px) {
+  .pillar-journey {
+    overflow: visible;
+  }
+  .pillar-route,
+  .journey-connector {
+    display: none;
+  }
+  .pillar-journey::before {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 27px;
+    width: 3px;
+    border-radius: 999px;
+    background: #c7d3e3;
+    content: '';
+  }
+  .pillar-stops {
+    grid-template-rows: repeat(3, minmax(210px, auto));
+    padding: 12px 0;
+  }
+  .values-stops {
+    grid-template-rows: repeat(7, minmax(132px, auto));
+  }
+  .pillar-stop,
+  .value-stop {
+    justify-content: center;
+    align-items: stretch;
+    padding: 16px 18px 16px 58px;
+  }
+  .pillar-stop article,
+  .value-stop article {
+    width: 100%;
+    max-width: none;
+  }
+  .pillar-marker,
+  .value-stop .pillar-marker {
+    top: 50%;
+    left: 27px;
+    width: 38px;
+    height: 38px;
+  }
+  .timeline-start {
+    position: absolute;
+    top: 12px;
+    left: 27px;
+  }
+  .timeline-top {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    left: auto;
+    top: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .pillar-stops {
+    grid-template-rows: repeat(3, minmax(220px, auto));
+  }
+  .values-stops {
+    grid-template-rows: repeat(7, minmax(128px, auto));
+  }
+  .pillar-stop,
+  .value-stop {
+    padding-right: 14px;
+    padding-left: 54px;
+  }
+  .pillar-journey::before,
+  .pillar-marker,
+  .value-stop .pillar-marker,
+  .timeline-start {
+    left: 23px;
+  }
+  .timeline-top {
+    right: 12px;
+  }
+}

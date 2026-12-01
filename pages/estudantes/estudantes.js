@@ -24,6 +24,7 @@ let audienceProfile = "";
         ["../candidatura/index.html", "Inscrever-me ou reinscrever-me na universidade"],
         ["../calendario-universitario/index.html", "Consultar o calend\u00e1rio universit\u00e1rio"],
         ["../diplomas/index.html", "Levantar o diploma"],
+        ["../curriculum-universitario/index.html", "Consultar o Curriculum universit\u00e1rio"],
         ["../cursos/index.html", "Procurar uma forma\u00e7\u00e3o"],
         ["../candidatura/index.html", "Candidatar-me a uma forma\u00e7\u00e3o"],
         ["../reorientacao/index.html", "Reorientar-me"],

@@ -1,0 +1,46 @@
+@import url("../biblioteca/bibliotecas.css");
+
+.culture-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin-top: 2rem;
+}
+
+.culture-link {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.culture-link::after {
+  flex: 0 0 auto;
+  color: var(--accent);
+  content: "\203A";
+  font-size: 1.7rem;
+}
+
+.culture-link:hover,
+.culture-link:focus-visible {
+  color: var(--accent);
+}
+
+.culture-note {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  background: #f8f9fa;
+}
+
+@media (max-width: 700px) {
+  .culture-links {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

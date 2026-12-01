@@ -32,6 +32,17 @@ const menuToggle = document.querySelector('.menu-toggle');
       });
     });
 
+    const mentionedFaculty = new Set();
+    document.querySelectorAll('.faculty-entry').forEach((entry) => {
+      const nameElement = entry.querySelector('h3');
+      if (!nameElement) return;
+      const normalizedName = nameElement.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (mentionedFaculty.has(normalizedName)) {
+        entry.remove();
+        return;
+      }
+      mentionedFaculty.add(normalizedName);
+    });
     const facultyPhotoInputs = [...document.querySelectorAll('.faculty-photo-input')];
     const facultyPhotoObjectUrls = new Map();
     const facultyPhotoStatuses = new Map();
@@ -40,7 +51,7 @@ const menuToggle = document.querySelector('.menu-toggle');
       const photoInput = entry.querySelector('.faculty-photo-input');
       const profileLink = document.createElement('a');
       profileLink.className = 'faculty-profile-link';
-      profileLink.href = `../perfil-docente/index.html?id=${encodeURIComponent(photoInput.id)}`;
+      profileLink.href = photoInput.dataset.profileHref || `../perfil-docente/index.html?id=${encodeURIComponent(photoInput.id)}`;
       profileLink.append(document.createTextNode('Ver perfil completo'));
       const icon = document.createElement('i');
       icon.className = 'fa-solid fa-arrow-right';

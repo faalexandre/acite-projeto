@@ -207,10 +207,11 @@ a { color: inherit; }
   flex-direction: column;
   align-items: flex-start;
   padding: 1.5rem;
-  border: 1px solid var(--line);
+  overflow: hidden;
+  border: 1px solid rgba(27, 42, 74, .2);
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(16,43,69,.07);
+  background: linear-gradient(145deg, #203b68 0%, #17294a 100%);
+  box-shadow: 0 10px 26px rgba(16,43,69,.16);
   cursor: pointer;
   scroll-margin-top: 1rem;
   transition: border-color .2s, box-shadow .2s, transform .2s;
@@ -219,9 +220,9 @@ a { color: inherit; }
 .course-card:hover,
 .course-card:focus-visible {
   transform: translateY(-5px);
-  border-color: #9ab9ca;
-  box-shadow: 0 14px 30px rgba(16,43,69,.13);
-  outline: 2px solid var(--blue);
+  border-color: #648bb4;
+  box-shadow: 0 16px 34px rgba(16,43,69,.24);
+  outline: 2px solid #648bb4;
   outline-offset: 2px;
 }
 
@@ -232,13 +233,14 @@ a { color: inherit; }
   place-items: center;
   margin-bottom: 1.1rem;
   border-radius: 14px;
-  background: #eaf3f7;
-  color: var(--blue);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff;
   font-size: 1.4rem;
 }
 
-.course-card h3 { margin: 0 0 0.55rem; color: var(--navy); font-size: 1.2rem; }
-.course-card p  { margin: 0 0 1.2rem;  color: var(--muted); font-size: 0.9rem; }
+.course-card h3 { margin: 0 0 0.55rem; color: #fff; font-size: 1.2rem; }
+.course-card p  { margin: 0 0 1.2rem;  color: #dde7f2; font-size: 0.9rem; }
 
 /* Indicação "Explorar programas" no fundo do card */
 .card-open-hint {
@@ -248,15 +250,15 @@ a { color: inherit; }
   margin-top: auto;
   padding: 0.52rem 0.9rem;
   border-radius: 4px;
-  background: var(--navy);
-  color: #fff;
+  background: #fff;
+  color: var(--navy);
   font-size: 0.82rem;
   font-weight: 700;
   pointer-events: none;        /* o clique fica no article */
   transition: background .2s;
 }
 
-.course-card:hover .card-open-hint { background: var(--red); }
+.course-card:hover .card-open-hint { background: var(--red); color: #fff; }
 
 
 /* ------------------------------------------------------------

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modelo preenchível de Certificado Académico Final e Suplemento ao Diploma da ACITE.">
+  <title>Modelo de certificado académico — ACITE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/languages.css">
+  <script src="../../assets/js/languages.js" defer></script>
+  <link rel="stylesheet" href="curriculum-universitario.css">
+  <script src="curriculum-universitario.js" defer></script>
+  <link rel="stylesheet" href="../../assets/css/page-protection.css">
+  <script src="../../assets/js/page-protection.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="ACITE — página inicial">
+      <img src="../../assets/logo/logo.png" alt="Logótipo da ACITE">
+      <span>ACITE<small>Academia de Ciências Sociais e Tecnologias</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="../../index.html">Página inicial</a>
+      <a href="../estudantes/index.html">Estudantes</a>
+      <a href="../contactos/index.html">Contactos</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Navegação estrutural">
+      <a href="../../index.html">Página inicial</a><span aria-hidden="true">›</span>
+      <a href="../estudantes/index.html">Estudantes</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Modelo de certificado académico</span>
+    </nav>
+
+    <section class="page-intro">
+      <p class="eyebrow">Secretaria Académica · Modelo de referência</p>
+      <h1>Certificado Académico Final e Suplemento ao Diploma</h1>
+      <p>Estrutura de referência para registar o percurso, os resultados e as competências do estudante.</p>
+    </section>
+
+    <aside class="notice" role="note">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div>
+        <strong>MODELO — NÃO É UM CERTIFICADO OFICIAL</strong>
+        <p>Preencha apenas com informação confirmada pelo registo académico. Esta página não verifica, regista nem emite certificados; a impressão não tem validade institucional sem validação administrativa, número de registo, assinatura e carimbo da ACITE.</p>
+      </div>
+    </aside>
+
+    <div class="document-toolbar">
+      <p>Os dados são mantidos apenas nesta página enquanto está aberta; não são enviados nem guardados.</p>
+      <button class="print-button" type="button" id="print-document"><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir / Guardar em PDF</button>
+    </div>
+
+    <article class="certificate" aria-label="Modelo preenchível do certificado académico">
+      <header class="document-header">
+        <img src="../../assets/logo/logo.png" alt="" class="document-logo">
+        <div class="institution">
+          <p class="institution-name">ACITE</p>
+          <p class="institution-full-name">Academia de Ciências Sociais e Tecnologias</p>
+          <address>Avenida Quenguela Norte, adjacente à cidade do Kilamba, Belas, Luanda — Angola</address>
+          <p><a href="tel:+24492336822">+244 923 368 22</a> · <a href="mailto:s.academia@acite.ao">s.academia@acite.ao</a></p>
+        </div>
+        <div class="document-mark" aria-label="Modelo sem validação digital">
+          <i class="fa-solid fa-file-circle-check" aria-hidden="true"></i>
+          <span>MODELO</span>
+        </div>
+      </header>
+
+      <div class="document-title">
+        <p>Documento académico</p>
+        <h2>Certificado Académico Final<br>e Suplemento ao Diploma</h2>
+        <div class="document-meta">
+          <label>N.º único do documento <input name="document-number" type="text" placeholder="A atribuir pela ACITE" autocomplete="off"></label>
+          <label>N.º de registo <input name="registry-number" type="text" placeholder="A preencher após validação" autocomplete="off"></label>
+          <label>Local de emissão <input name="issue-place" type="text" value="Luanda, Angola"></label>
+          <label>Data de emissão <input name="issue-date" type="date"></label>
+        </div>
+      </div>
+
+      <section class="document-section" aria-labelledby="student-heading">
+        <h3 id="student-heading"><span>01</span> Identificação do estudante</h3>
+        <div class="student-identity-layout">
+          <div class="fields-grid">
+            <label class="field field-wide">Nome completo <input name="student-name" type="text" autocomplete="name" placeholder="Nome conforme o registo académico"></label>
+            <label class="field">N.º de estudante / matrícula <input name="student-number" type="text" autocomplete="off"></label>
+            <label class="field">Data de nascimento <input name="birth-date" type="date"></label>
+            <label class="field">Nacionalidade <span class="optional">opcional, conforme política académica</span><input name="nationality" type="text" autocomplete="off"></label>
+            <label class="field">Curso concluído <input name="completed-course" type="text"></label>
+            <label class="field">Grau ou certificado atribuído <input name="award" type="text"></label>
+            <label class="field">Ano académico de conclusão <input name="completion-year" type="text" placeholder="Ex.: 2025–2026"></label>
+          </div>
+          <aside class="student-photo-block" aria-label="Fotografia do estudante">
+            <div class="student-photo-frame">
+              <img class="student-photo-preview" id="student-photo-preview" alt="Fotografia do estudante" hidden>
+              <span class="student-photo-placeholder" id="student-photo-placeholder">Fotografia do estudante</span>
+            </div>
+            <div class="photo-controls">
+              <label class="photo-consent"><input type="checkbox" id="student-photo-consent"> Tenho autorização do estudante para incluir a fotografia.</label>
+              <label class="photo-upload-label" for="student-photo-input">Selecionar fotografia</label>
+              <input class="student-photo-input" id="student-photo-input" type="file" accept="image/jpeg,image/png" aria-describedby="student-photo-status" disabled>
+              <button class="remove-photo" id="remove-student-photo" type="button" hidden>Remover fotografia</button>
+              <p class="student-photo-status" id="student-photo-status" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+        <p class="privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> A fotografia fica apenas nesta sessão do navegador. Não é enviada nem guardada; inclua-a no documento apenas com autorização do estudante.</p>
+      </section>
+
+      <section class="document-section" aria-labelledby="course-heading">
+        <h3 id="course-heading"><span>02</span> Identificação e enquadramento do curso</h3>
+        <div class="course-context">
+          <div class="course-context-group">
+            <h4>Formação e período</h4>
+            <div class="fields-grid">
+          <label class="field field-wide" for="official-course">Formação
+            <select name="official-course" id="official-course">
+              <option value="">Selecionar formação</option>
+              <optgroup label="Doutoramentos">
+                <option>Doutoramento em Direito e Segurança</option>
+                <option>Doutoramento em Estudos Estratégicos e de Segurança</option>
+              </optgroup>
+              <option value="mestrado">Mestrado</option>
+              <option value="especializacao">Especialização</option>
+              <option value="outro">Outra formação</option>
+            </select>
+          </label>
+          <label class="field field-wide" id="official-course-name-field" hidden>Designação oficial da formação
+            <input name="official-course-name" id="official-course-name" type="text" autocomplete="off" placeholder="Indicar o nome oficial do curso">
+          </label>
+          <label class="field">Área científica principal
+            <select name="scientific-area"><option value="">Selecionar área</option><option>Ciências Sociais</option><option>Direito</option><option>Segurança e Estudos Estratégicos</option><option>Ciências e Tecnologias</option><option>Interdisciplinar</option></select>
+          </label>
+          <label class="field">Modalidade
+            <select name="modality"><option value="">Selecionar modalidade</option><option>Presencial</option><option>Híbrida</option><option>A distância</option></select>
+          </label>
+          <label class="field">Período frequentado (mês/ano) <span class="date-pair"><input name="study-start" type="month" aria-label="Mês e ano de início do curso"><span>até</span><input name="study-end" type="month" aria-label="Mês e ano de conclusão do curso"></span></label>
+          <label class="field">Carga horária total prevista (h) <input name="planned-hours" type="number" min="0" step="1" inputmode="numeric"></label>
+            </div>
+          </div>
+          <div class="course-context-group">
+            <h4>Ensino e avaliação</h4>
+            <div class="fields-grid">
+          <label class="field">Regime de avaliação
+            <select name="evaluation-regime"><option value="">Selecionar regime</option><option>Escala numérica de 0 a 20</option><option>Escala percentual</option><option>Escala qualitativa</option></select>
+          </label>
+          <label class="field">Língua de ensino
+            <select name="teaching-language" id="teaching-language"><option value="">Selecionar língua</option><option>Português</option><option>Inglês</option><option>Francês</option></select>
+          </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="document-section" aria-labelledby="result-heading">
+        <h3 id="result-heading"><span>03</span> Resultado académico global</h3>
+        <div class="fields-grid result-grid">
+          <label class="field">Situação final
+            <select name="final-status"><option value="">Selecionar</option><option>Concluído / Aprovado</option><option>Outra situação confirmada</option></select>
+          </label>
+          <label class="field">Média final <span class="optional">calculada a partir das notas aprovadas abaixo</span><output id="final-average">—</output></label>
+          <label class="field">Classificação por extenso <input name="final-classification" type="text" placeholder="Conforme regras académicas em vigor"></label>
+          <label class="field">Data de conclusão <input name="final-date" type="date"></label>
+          <label class="field">Unidades curriculares concluídas <output id="completed-units">0</output></label>
+          <label class="field">Carga horária concluída <output id="completed-hours">0 h</output></label>
+        </div>
+        <label class="credits-switch"><input type="checkbox" id="credits-toggle"> Incluir créditos académicos (apenas se adotados formalmente pela ACITE)</label>
+      </section>
+
+      <section class="document-section" aria-labelledby="transcript-heading">
+        <h3 id="transcript-heading"><span>04</span> Histórico de disciplinas e carga horária</h3>
+        <p class="section-description">Registe cada unidade curricular concluída com os dados constantes do registo académico. A média e os totais são indicativos e devem ser confirmados oficialmente.</p>
+        <div class="table-wrap">
+          <table class="data-table course-table">
+            <thead><tr><th scope="col">Código</th><th scope="col">Unidade curricular / disciplina</th><th scope="col">Área</th><th scope="col">Período</th><th scope="col">Carga horária</th><th scope="col" class="credit-column">Créditos</th><th scope="col">Nota</th><th scope="col">Situação</th><th scope="col" class="no-print">Ação</th></tr></thead>
+            <tbody id="course-rows"></tbody>
+          </table>
+        </div>
+        <template id="course-row-template">
+          <tr>
+            <td><input data-field="code" type="text" aria-label="Código da unidade curricular" placeholder="Código"></td>
+            <td><input data-field="name" type="text" aria-label="Nome da unidade curricular" placeholder="Nome da disciplina"></td>
+            <td><input data-field="area" type="text" aria-label="Área científica" placeholder="Área"></td>
+            <td><input data-field="period" type="text" aria-label="Período da unidade curricular" placeholder="Ano / semestre"></td>
+            <td><input data-field="hours" type="number" min="0" step="1" inputmode="numeric" aria-label="Carga horária em horas" placeholder="h"></td>
+            <td class="credit-column"><input data-field="credits" type="number" min="0" step="0.5" inputmode="decimal" aria-label="Créditos académicos" placeholder="—"></td>
+            <td><input data-field="grade" type="number" min="0" max="20" step="0.1" inputmode="decimal" aria-label="Nota da unidade curricular" placeholder="/20"></td>
+            <td><select data-field="status" aria-label="Situação da unidade curricular"><option value="">Selecionar</option><option>Aprovado</option><option>Não aprovado</option><option>Outra</option></select></td>
+            <td class="no-print"><button class="remove-row" type="button" aria-label="Remover unidade curricular"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>
+          </tr>
+        </template>
+        <button class="add-row no-print" type="button" id="add-course"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar unidade curricular</button>
+        <div class="totals-line" aria-live="polite">
+          <p><strong>Carga horária total concluída:</strong> <output id="total-hours">0</output> horas</p>
+          <p><strong>Unidades curriculares concluídas:</strong> <output id="total-units">0</output></p>
+          <p><strong>Média das notas aprovadas:</strong> <output id="average-summary">—</output> / 20</p>
+        </div>
+      </section>
+
+      <section class="document-section" aria-labelledby="activities-heading">
+        <h3 id="activities-heading"><span>05</span> Estágios, projeto final e atividades práticas</h3>
+        <p class="section-description">Inclua apenas atividades obrigatórias ou relevantes documentadas no percurso académico.</p>
+        <div class="table-wrap">
+          <table class="data-table activity-table">
+            <thead><tr><th scope="col">Atividade</th><th scope="col">Entidade / tema</th><th scope="col">Período</th><th scope="col">Carga horária</th><th scope="col">Resultado</th><th scope="col" class="no-print">Ação</th></tr></thead>
+            <tbody id="activity-rows"></tbody>
+          </table>
+        </div>
+        <template id="activity-row-template">
+          <tr>
+            <td><input data-field="activity" type="text" aria-label="Tipo de atividade" placeholder="Estágio, projeto final…"></td>
+            <td><input data-field="entity" type="text" aria-label="Entidade ou tema da atividade" placeholder="Entidade / tema"></td>
+            <td><span class="activity-date-pair"><input data-field="period-start" type="date" aria-label="Data de início da atividade"><span aria-hidden="true">até</span><input data-field="period-end" type="date" aria-label="Data de fim da atividade"></span></td>
+            <td><input data-field="hours" type="number" min="0" step="1" inputmode="numeric" aria-label="Carga horária da atividade" placeholder="h"></td>
+            <td><input data-field="result" type="text" aria-label="Resultado da atividade" placeholder="Resultado"></td>
+            <td class="no-print"><button class="remove-row" type="button" aria-label="Remover atividade"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>
+          </tr>
+        </template>
+        <button class="add-row no-print" type="button" id="add-activity"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar atividade</button>
+        <div class="fields-grid detail-grid">
+          <label class="field field-wide">Título do trabalho final / monografia <input name="final-work-title" type="text"></label>
+          <label class="field" for="supervisor-select">Orientador(a), se aplicável
+            <select name="supervisor" id="supervisor-select">
+              <option value="">Selecionar orientador</option>
+              <option>Prof.ª Doutora Luzia Sebastião</option>
+              <option>Prof. Doutor Carlos Feijó</option>
+              <option>Prof. Doutor Boaventura de Sousa Santos</option>
+              <option>Prof. Doutor André Luís de Matos Gonçalves</option>
+              <option>Prof. Doutor José Fontes</option>
+              <option>Prof. Doutor Luís Tomé</option>
+              <option>Prof. Doutor José Octávio S. Van-Dúnem</option>
+              <option>Prof. Doutor Manuel Meirinho</option>
+              <option>Prof. Doutor Ricardo Ramos Pinto</option>
+              <option>Prof. Doutor Francisco Proença Garcia</option>
+              <option>Prof.ª Doutora Carla Costa Guapo</option>
+              <option>Prof.ª Doutora Teresa Almeida e Silva</option>
+              <option>Prof. Doutor Pedro Dozi</option>
+              <option>Prof. Doutor Samuel Victorino</option>
+              <option>Prof. Doutor Miguel Bembe</option>
+              <option value="outro">Outro (indicar abaixo)</option>
+            </select>
+          </label>
+          <label class="field" id="supervisor-other-field" hidden>Nome do orientador
+            <input id="supervisor-other" type="text" autocomplete="name" placeholder="Indicar nome completo">
+          </label>
+        </div>
+      </section>
+
+      <section class="document-section" aria-labelledby="skills-heading">
+        <h3 id="skills-heading"><span>06</span> Competências adquiridas</h3>
+        <p class="section-description">Descreva competências demonstradas pelo estudante e relacione-as com unidades curriculares, projetos ou atividades efetivamente concluídos.</p>
+        <div class="skills-grid">
+          <label class="field">Competências transversais <textarea name="transferable-skills" rows="3" placeholder="Competência — unidade curricular, projeto ou atividade que a demonstra"></textarea></label>
+          <label class="field">Competências em Ciências Sociais <textarea name="social-skills" rows="3" placeholder="Métodos, análise, interpretação, relatórios… indique a evidência académica"></textarea></label>
+          <label class="field">Competências tecnológicas <textarea name="technology-skills" rows="3" placeholder="Ferramentas e aplicações efetivamente utilizadas, com a respetiva evidência"></textarea></label>
+          <label class="field">Competências específicas do curso <textarea name="course-skills" rows="3" placeholder="Liste 3 a 6 competências e associe cada uma à evidência correspondente"></textarea></label>
+        </div>
+      </section>
+
+      <section class="document-section" aria-labelledby="scale-heading">
+        <h3 id="scale-heading"><span>07</span> Escala de avaliação e legendas</h3>
+        <p class="scale-warning"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Exemplo de referência fornecido para este modelo. Confirmar a escala e as menções com as normas académicas em vigor antes de emitir qualquer documento.</p>
+        <div class="table-wrap">
+          <table class="data-table scale-table">
+            <thead><tr><th scope="col">Classificação (exemplo)</th><th scope="col">Menção (exemplo)</th></tr></thead>
+            <tbody>
+              <tr><td>18–20</td><td>Excelente</td></tr>
+              <tr><td>16–17</td><td>Muito Bom</td></tr>
+              <tr><td>14–15</td><td>Bom</td></tr>
+              <tr><td>10–13</td><td>Suficiente / Aprovado</td></tr>
+              <tr><td>Abaixo de 10</td><td>Não aprovado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legend-copy">
+          <p><strong>Carga horária:</strong> total de horas de formação registadas para cada unidade curricular, conforme o plano e o registo académico.</p>
+          <p><strong>Créditos:</strong> incluir apenas quando o sistema de créditos tiver sido formalmente adotado; explicar a equivalência aplicável.</p>
+          <p><strong>Códigos e siglas:</strong> <input class="inline-input" name="acronym-legend" type="text" placeholder="Descrever os códigos usados no histórico"></p>
+        </div>
+      </section>
+
+      <section class="document-section validation-section" aria-labelledby="validation-heading">
+        <h3 id="validation-heading"><span>08</span> Validação institucional</h3>
+        <p class="section-description">A preencher exclusivamente pela ACITE após conferência do registo académico.</p>
+        <div class="fields-grid">
+          <label class="field">Responsável académico <input name="academic-officer" type="text"></label>
+          <label class="field">Função <input name="officer-role" type="text"></label>
+          <label class="field">Data de validação <input name="validation-date" type="date"></label>
+          <label class="field">N.º de registo institucional <input name="validation-registry" type="text"></label>
+        </div>
+        <div class="signature-grid">
+          <div class="signature-control">
+            <label class="field" for="academic-signatory">Assinatura do responsável académico</label>
+            <select id="academic-signatory" class="signature-select">
+              <option value="">Selecionar responsável</option>
+              <option value="reitor" data-name="Doutor Pedro Bengue" data-role="Reitor">Reitor — Doutor Pedro Bengue</option>
+              <option value="vice-academico" data-name="André Menezes" data-role="Vice-Reitor para a Área Académica">Vice-Reitor para a Área Académica — André Menezes</option>
+              <option value="vice-investigacao" data-name="Lopes Baptista" data-role="Vice-Reitor para a Área de Investigação Científica">Vice-Reitor para a Área de Investigação Científica — Lopes Baptista</option>
+              <option value="vice-cooperacao" data-name="Bartolomeu Fialho" data-role="Vice-Reitor para Cooperação e Extensão">Vice-Reitor para Cooperação e Extensão — Bartolomeu Fialho</option>
+            </select>
+            <label class="signature-upload-label" for="signature-input">Selecionar assinatura eletrónica (imagem)</label>
+            <input id="signature-input" class="signature-file" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="signature-status">
+            <div class="signature-preview" id="signature-preview" aria-live="polite">
+              <img id="signature-image" alt="Assinatura eletrónica selecionada" hidden>
+              <span id="signature-placeholder">Assinatura não selecionada</span>
+            </div>
+            <p class="signature-status" id="signature-status" role="status" aria-live="polite"></p>
+            <div class="signature-line"><span>Assinatura do responsável académico</span></div>
+          </div>
+          <div class="signature-control">
+            <label class="field" for="institution-stamp">Carimbo eletrónico da ACITE</label>
+            <select id="institution-stamp" class="signature-select">
+              <option value="">Selecionar carimbo</option>
+              <option value="acite">Carimbo institucional ACITE (modelo)</option>
+            </select>
+            <label class="signature-upload-label" for="stamp-input">Carregar imagem do carimbo autorizado</label>
+            <input id="stamp-input" class="signature-file" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="stamp-status">
+            <div class="stamp-preview" id="stamp-preview" aria-live="polite">
+              <img id="stamp-image" alt="Carimbo eletrónico selecionado" hidden>
+              <span id="stamp-placeholder">Carimbo não selecionado</span>
+            </div>
+            <p class="signature-status" id="stamp-status" role="status" aria-live="polite"></p>
+            <div class="signature-line"><span>Carimbo institucional</span></div>
+          </div>
+          <div class="verification-box"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>QR / ligação de verificação<br><small>Não disponível neste modelo</small></span></div>
+        </div>
+      </section>
+
+      <footer class="document-footer">
+        <p>ACITE — Academia de Ciências Sociais e Tecnologias · Luanda, Angola</p>
+        <p>Este modelo não constitui comprovativo de conclusão nem certifica a autenticidade dos dados.</p>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 ACITE. Todos os direitos reservados.</p>
+    <a href="../contactos/index.html">Contactar a Secretaria Académica</a>
+  </footer>
+</body>
+</html>

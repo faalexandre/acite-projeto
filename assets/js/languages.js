@@ -6,9 +6,8 @@
   bar.className = 'language-bar notranslate';
   bar.setAttribute('translate', 'no');
   bar.innerHTML = '<select id="site-language" aria-label="Selecionar idioma"><option value="pt">PT</option><option value="fr">FR</option><option value="en">EN</option></select><span id="language-status" role="status" aria-live="polite"></span><div id="acite-translate"></div>';
-  const utilityBar = [...document.body.children].find(element =>
-    element.matches('.utility, .utility-bar') || element.classList.contains('bg-[#0d1832]')
-  );
+  const utilityBar = document.querySelector('.utility, .utility-bar')
+    || [...document.body.children].find(element => element.classList.contains('bg-[#0d1832]'));
   if (utilityBar) {
     utilityBar.classList.add('language-host');
     const contacts = document.createElement('div');
