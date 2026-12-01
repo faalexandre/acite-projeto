@@ -2,6 +2,15 @@ const menuToggle = document.querySelector('.menu-toggle');
     const siteHeader = document.querySelector('.header');
     const mobileMenu = window.matchMedia('(max-width: 768px)');
 
+    const hero = document.querySelector('.hero');
+    let showingAlternateHeroImage = false;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setInterval(() => {
+        showingAlternateHeroImage = !showingAlternateHeroImage;
+        hero.classList.toggle('hero--alternate', showingAlternateHeroImage);
+      }, 6000);
+    }
+
     function closeMobileMenu() {
       siteHeader.classList.remove('menu-open');
       menuToggle.setAttribute('aria-expanded', 'false');
