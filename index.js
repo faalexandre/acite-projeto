@@ -15,6 +15,14 @@ const menuToggle = document.querySelector('.menu-toggle');
       menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
       menuToggle.querySelector('i').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
     });
+    siteHeader.querySelectorAll('.nav-expand').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.closest('.nav-group');
+        const isExpanded = group.classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(isExpanded));
+        button.setAttribute('aria-label', `${isExpanded ? 'Recolher' : 'Expandir'} submenu ${group.querySelector('.nav-heading > a').textContent.trim()}`);
+      });
+    });
     siteHeader.querySelectorAll('.main-nav a').forEach((link) => link.addEventListener('click', closeMobileMenu));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMobileMenu();
@@ -52,7 +60,13 @@ const menuToggle = document.querySelector('.menu-toggle');
       openChoice.querySelector('button').focus();
     });
     mobileMenu.addEventListener('change', (event) => {
-      if (!event.matches) closeMobileMenu();
+      if (!event.matches) {
+        closeMobileMenu();
+        siteHeader.querySelectorAll('.nav-group.is-expanded').forEach((group) => {
+          group.classList.remove('is-expanded');
+          group.querySelector('.nav-expand').setAttribute('aria-expanded', 'false');
+        });
+      }
     });
 
     const newsTrack = document.querySelector('.news-track');
